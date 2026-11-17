@@ -77,8 +77,16 @@ namespace GenbaseGoldReports.Application.Features.Sales.Commands.UpdateJewellery
                 msal.Narration = request.Narration;
                 msal.Hnarration = request.Narration;
 
-                // Replace detail lines cleanly to handle additions, removals, and reordering
                 msal.Details.Clear();
+
+                var existingStockLines = await _context.Stocktransdets
+                    .Where(x => x.Brncode == msal.Brncode &&
+                                x.Divcode == msal.Divcode &&
+                                x.Doctype == msal.Doctype &&
+                                x.Docno == msal.Docno)
+                    .ToListAsync(cancellationToken);
+
+                _context.Stocktransdets.RemoveRange(existingStockLines);
 
                 int lineIndex = 1;
                 decimal totalGrossWt = 0;
@@ -149,6 +157,63 @@ namespace GenbaseGoldReports.Application.Features.Sales.Commands.UpdateJewellery
                         Gord = 0,
                         Rate = msal.Gozrate,
                         Ratetype = rateType,
+                        Gozrate = msal.Gozrate,
+                        Usdrate = effectiveUsdRate
+                    });
+
+                    _context.Stocktransdets.Add(new Stocktransdet
+                    {
+                        Brncode = msal.Brncode,
+                        Divcode = msal.Divcode,
+                        Doctype = msal.Doctype,
+                        Docno = msal.Docno,
+                        Slno = lineIndex,
+                        Slno2 = lineIndex,
+                        Gord = "0",
+                        Nfactor = -1,
+                        Nfactor2 = 0,
+                        Mdoctype = msal.Mdoctype,
+                        Sdoctype = msal.Sdoctype,
+                        Docdate = msal.Docdate,
+                        Timestamp = DateTime.UtcNow,
+                        Ts = DateTime.UtcNow,
+                        Stimestamp = msal.Stimestamp,
+                        Partycode = msal.Partycode,
+                        Partytrn = msal.Partytrn,
+                        Impexptype = msal.Impexptype,
+                        Fixunfix = msal.Fixunfix,
+                        Sman = msal.Sman,
+                        Stkcode = line.Stkcode,
+                        Stksubcode = string.IsNullOrEmpty(line.Stksubcode) ? line.Stkcode : line.Stksubcode,
+                        Pieces = line.Pieces,
+                        Pcs = line.Pieces,
+                        Grqty = line.Grqty,
+                        Apurity = effectivePurity,
+                        Spurity = effectivePurity,
+                        Puqty = pureWt,
+                        Puloss = 0m,
+                        Mkgrate = line.Mkgrate,
+                        Mkgamt = mkgAmt,
+                        Mtlrate = gramRate,
+                        Mtlamt = mtlAmt,
+                        Mtlqty = mtlAmt,
+                        Mkgtaxamt = mkgTax,
+                        Taxamt = lineTax,
+                        Taxableamt = mkgAmt,
+                        Amount = lineTotal,
+                        Totalamt = lineTotal,
+                        Gtotalamt = lineTotal,
+                        Lcamount = lineTotal,
+                        Fcamount = lineTotal,
+                        Amountlc = lineTotal,
+                        Mkgamtlc = mkgAmt,
+                        Mtlamtlc = mtlAmt,
+                        Totalamtlc = lineTotal,
+                        Currcode = msal.Curr,
+                        Currrate = msal.Currrate,
+                        Loccode = msal.Loccode ?? "L1",
+                        Usercode = msal.Usercode ?? "0",
+                        Mtltype = msal.Mtltype ?? "G",
                         Gozrate = msal.Gozrate,
                         Usdrate = effectiveUsdRate
                     });

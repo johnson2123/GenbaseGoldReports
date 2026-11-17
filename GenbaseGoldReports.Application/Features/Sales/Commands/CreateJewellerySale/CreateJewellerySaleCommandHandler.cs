@@ -204,6 +204,63 @@ namespace GenbaseGoldReports.Application.Features.Sales.Commands.CreateJewellery
                         Usdrate = effectiveUsdRate
                     });
 
+                    _context.Stocktransdets.Add(new Stocktransdet
+                    {
+                        Brncode = request.Brncode,
+                        Divcode = request.Divcode,
+                        Doctype = request.Doctype,
+                        Docno = nextDocNo,
+                        Slno = lineIndex,
+                        Slno2 = lineIndex,
+                        Gord = "0",
+                        Nfactor = -1,
+                        Nfactor2 = 0,
+                        Mdoctype = "MTL",
+                        Sdoctype = request.Doctype,
+                        Docdate = request.Docdate.Date,
+                        Timestamp = DateTime.UtcNow,
+                        Ts = DateTime.UtcNow,
+                        Stimestamp = currentTime,
+                        Partycode = request.Partycode,
+                        Partytrn = request.Partytrn,
+                        Impexptype = string.IsNullOrEmpty(request.Impexptype) ? "B2BSAL" : request.Impexptype,
+                        Fixunfix = request.Fixunfix,
+                        Sman = string.IsNullOrEmpty(request.Sman) ? "0" : request.Sman,
+                        Stkcode = line.Stkcode,
+                        Stksubcode = string.IsNullOrEmpty(line.Stksubcode) ? line.Stkcode : line.Stksubcode,
+                        Pieces = line.Pieces,
+                        Pcs = line.Pieces,
+                        Grqty = line.Grqty,
+                        Apurity = effectivePurity,
+                        Spurity = effectivePurity,
+                        Puqty = pureWt,
+                        Puloss = 0m,
+                        Mkgrate = line.Mkgrate,
+                        Mkgamt = mkgAmt,
+                        Mtlrate = gramRate,
+                        Mtlamt = mtlAmt,
+                        Mtlqty = mtlAmt,
+                        Mkgtaxamt = mkgTax,
+                        Taxamt = lineTax,
+                        Taxableamt = mkgAmt,
+                        Amount = lineTotal,
+                        Totalamt = lineTotal,
+                        Gtotalamt = lineTotal,
+                        Lcamount = lineTotal,
+                        Fcamount = lineTotal,
+                        Amountlc = lineTotal,
+                        Mkgamtlc = mkgAmt,
+                        Mtlamtlc = mtlAmt,
+                        Totalamtlc = lineTotal,
+                        Currcode = request.Curr,
+                        Currrate = request.Currrate,
+                        Loccode = "L1",
+                        Usercode = "0",
+                        Mtltype = "G",
+                        Gozrate = request.Gozrate,
+                        Usdrate = effectiveUsdRate
+                    });
+
                     lineIndex++;
                 }
 

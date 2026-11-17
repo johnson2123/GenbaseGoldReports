@@ -34,6 +34,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<Typemst> Typemsts => Set<Typemst>();
     public DbSet<Brandmst> Brandmsts => Set<Brandmst>();
     public DbSet<Lccmst> Lccmsts => Set<Lccmst>();
+    public DbSet<Stocktransdet> Stocktransdets => Set<Stocktransdet>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
