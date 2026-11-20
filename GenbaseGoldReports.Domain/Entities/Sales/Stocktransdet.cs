@@ -8,145 +8,145 @@
         public int Docno { get; set; }
         public int Slno { get; set; }
 
-        public string? Gord { get; set; }
-        public string? Stkcode { get; set; }
-        public string? Accode { get; set; }
-        public decimal? Totalamt { get; set; }
-        public decimal? Discamt { get; set; }
-        public decimal? Totalnetamt { get; set; }
-        public int? Pcs { get; set; }
-        public decimal? Grqty { get; set; }
-        public decimal? Totalrate { get; set; }
-        public string? Mdoctype { get; set; }
-        public string? Sdoctype { get; set; }
+        public string? Gord { get; set; } = string.Empty;
+        public string? Stkcode { get; set; } = string.Empty;
+        public string? Accode { get; set; } = "0";
+        public decimal? Totalamt { get; set; } = 0m;
+        public decimal? Discamt { get; set; } = 0m;
+        public decimal? Totalnetamt { get; set; } = 0m;
+        public int? Pcs { get; set; } = 0;
+        public decimal? Grqty { get; set; } = 0m;
+        public decimal? Totalrate { get; set; } = 0m;
+        public string? Mdoctype { get; set; } = string.Empty;
+        public string? Sdoctype { get; set; } = string.Empty;
         public DateTime? Docdate { get; set; }
-        public int? Nfactor { get; set; }
-        public int? Nfactor2 { get; set; }
-        public string? Partycode { get; set; }
-        public int? Slno2 { get; set; }
-        public string? Stksubcode { get; set; }
-        public int? Pieces { get; set; }
-        public decimal? Cost { get; set; }
-        public decimal? Discperc { get; set; }
-        public decimal? Netcost { get; set; }
-        public decimal? Nettotcost { get; set; }
-        public string? Jobcode { get; set; }
-        public int? Jobslno { get; set; }
-        public decimal? Jobperc { get; set; }
-        public decimal? Jobamount { get; set; }
-        public decimal? Amount { get; set; }
-        public string? Uom { get; set; }
-        public decimal? Unitweight { get; set; }
-        public decimal? Unitrate { get; set; }
-        public string? Lcccode { get; set; }
-        public decimal? Qty { get; set; }
-        public decimal? Rsprice { get; set; }
-        public decimal? Costprice { get; set; }
-        public decimal? Trackno { get; set; }
-        public decimal? Trackslno { get; set; }
-        public string? Mainuom { get; set; }
-        public string? Subuom { get; set; }
-        public string? Tranuom { get; set; }
-        public decimal? Mainuqty { get; set; }
-        public decimal? Subuqty { get; set; }
-        public decimal? Tranuqty { get; set; }
-        public decimal? Price { get; set; }
-        public string? Linenarration { get; set; }
+        public int? Nfactor { get; set; } = 0;
+        public int? Nfactor2 { get; set; } = 0;
+        public string? Partycode { get; set; } = string.Empty;
+        public int? Slno2 { get; set; } = 0;
+        public string? Stksubcode { get; set; } = string.Empty;
+        public int? Pieces { get; set; } = 0;
+        public decimal? Cost { get; set; } = 0m;
+        public decimal? Discperc { get; set; } = 0m;
+        public decimal? Netcost { get; set; } = 0m;
+        public decimal? Nettotcost { get; set; } = 0m;
+        public string? Jobcode { get; set; } = string.Empty;
+        public int? Jobslno { get; set; } = 0;
+        public decimal? Jobperc { get; set; } = 0m;
+        public decimal? Jobamount { get; set; } = 0m;
+        public decimal? Amount { get; set; } = 0m;
+        public string? Uom { get; set; } = string.Empty;
+        public decimal? Unitweight { get; set; } = 0m;
+        public decimal? Unitrate { get; set; } = 0m;
+        public string? Lcccode { get; set; } = string.Empty;
+        public decimal? Qty { get; set; } = 0m;
+        public decimal? Rsprice { get; set; } = 0m;
+        public decimal? Costprice { get; set; } = 0m;
+        public decimal? Trackno { get; set; } = 0m;
+        public decimal? Trackslno { get; set; } = 0m;
+        public string? Mainuom { get; set; } = string.Empty;
+        public string? Subuom { get; set; } = string.Empty;
+        public string? Tranuom { get; set; } = string.Empty;
+        public decimal? Mainuqty { get; set; } = 0m;
+        public decimal? Subuqty { get; set; } = 0m;
+        public decimal? Tranuqty { get; set; } = 0m;
+        public decimal? Price { get; set; } = 0m;
+        public string? Linenarration { get; set; } = string.Empty;
         public DateTime? Timestamp { get; set; }
         public DateTime? Ts { get; set; }
-        public decimal? Uniqueid { get; set; }
-        public decimal? Grweight { get; set; }
-        public decimal? Transuqty { get; set; }
-        public decimal? Netamount { get; set; }
-        public decimal? Spurity { get; set; }
-        public decimal? Apurity { get; set; }
-        public decimal? Puqty { get; set; }
-        public decimal? Puloss { get; set; }
-        public decimal? Mkgrate { get; set; }
-        public decimal? Mkgamt { get; set; }
-        public decimal? Mtlrate { get; set; }
-        public decimal? Mtlamt { get; set; }
-        public decimal? Mtlqty { get; set; }
-        public decimal? Lcamount { get; set; }
-        public decimal? Fcamount { get; set; }
-        public decimal? Plqty { get; set; }
-        public decimal? Plamt { get; set; }
+        public decimal? Uniqueid { get; set; } = 0m;
+        public decimal? Grweight { get; set; } = 0m;
+        public decimal? Transuqty { get; set; } = 0m;
+        public decimal? Netamount { get; set; } = 0m;
+        public decimal? Spurity { get; set; } = 0m;
+        public decimal? Apurity { get; set; } = 0m;
+        public decimal? Puqty { get; set; } = 0m;
+        public decimal? Puloss { get; set; } = 0m;
+        public decimal? Mkgrate { get; set; } = 0m;
+        public decimal? Mkgamt { get; set; } = 0m;
+        public decimal? Mtlrate { get; set; } = 0m;
+        public decimal? Mtlamt { get; set; } = 0m;
+        public decimal? Mtlqty { get; set; } = 0m;
+        public decimal? Lcamount { get; set; } = 0m;
+        public decimal? Fcamount { get; set; } = 0m;
+        public decimal? Plqty { get; set; } = 0m;
+        public decimal? Plamt { get; set; } = 0m;
         public DateTime? Trackdate { get; set; }
-        public string? Gbatchno { get; set; }
-        public string? Certno { get; set; }
-        public decimal? Tspurity { get; set; }
-        public decimal? Purity { get; set; }
-        public short? Directgold { get; set; }
-        public string? Itemtype { get; set; }
-        public string? Hnarration { get; set; }
-        public string? Orgbatchno { get; set; }
-        public string? Mtltype { get; set; }
-        public decimal? Totalwt { get; set; }
-        public decimal? Samplewt { get; set; }
-        public decimal? Kbttbcount { get; set; }
-        public string? Lnarration { get; set; }
-        public string? Mdrcr { get; set; }
-        public string? Drcr { get; set; }
-        public string? Currcode { get; set; }
-        public decimal? Currrate { get; set; }
-        public decimal? Amountlc { get; set; }
-        public string? Nextprocess { get; set; }
-        public string? Nextworker { get; set; }
-        public string? Location { get; set; }
-        public decimal? Stnrate { get; set; }
-        public decimal? Stnamt { get; set; }
-        public decimal? Carats { get; set; }
-        public string? Karat { get; set; }
-        public string? Mbarcode { get; set; }
-        public decimal? Netgrqty { get; set; }
-        public decimal? Newpuqty { get; set; }
-        public decimal? Pulossqty { get; set; }
-        public decimal? Lossgrqty { get; set; }
-        public string? Fromto { get; set; }
-        public decimal? Orderno { get; set; }
-        public decimal? Mkgamtlc { get; set; }
-        public decimal? Mtlamtlc { get; set; }
-        public decimal? Totalamtlc { get; set; }
-        public string? Refcode { get; set; }
-        public decimal? Stnqty { get; set; }
-        public string? Sman { get; set; }
-        public string? Fccurr { get; set; }
-        public decimal? Taxamt { get; set; }
-        public decimal? Gtotalamt { get; set; }
-        public string? Purdoctype { get; set; }
-        public string? Purdocno { get; set; }
-        public int? Purslno { get; set; }
-        public decimal? Taxableamt { get; set; }
-        public string? Mfgkarat { get; set; }
-        public string? Mbarcodeno { get; set; }
-        public string? Sipcode { get; set; }
-        public string? Lotno { get; set; }
-        public string? Suppcode { get; set; }
-        public decimal? Mkgcost { get; set; }
-        public string? Fixunfix { get; set; }
-        public string? Process { get; set; }
-        public string? Worker { get; set; }
-        public string? Processname { get; set; }
-        public string? Processcode { get; set; }
-        public string? Partytrn { get; set; }
-        public string? Impexptype { get; set; }
-        public decimal? Usdrate { get; set; }
-        public decimal? Gozrate { get; set; }
-        public string? Subprocesscode { get; set; }
-        public string? Loccode { get; set; }
-        public int? Msino { get; set; }
-        public string? Docrefno { get; set; }
-        public string? Docrefdate { get; set; }
-        public string? Trnno { get; set; }
-        public string? Stimestamp { get; set; }
-        public decimal? Mkgtaxamt { get; set; }
-        public string? Reportnumber { get; set; }
-        public decimal? Ozfactor { get; set; }
-        public decimal? Pricefc { get; set; }
-        public decimal? Diaqty { get; set; }
-        public decimal? Stdpuqty { get; set; }
-        public decimal? Grlossgain { get; set; }
-        public decimal? Pulossgain { get; set; }
-        public string? Usercode { get; set; }
+        public string? Gbatchno { get; set; } = string.Empty;
+        public string? Certno { get; set; } = string.Empty;
+        public decimal? Tspurity { get; set; } = 0m;
+        public decimal? Purity { get; set; } = 0m;
+        public short? Directgold { get; set; } = 0;
+        public string? Itemtype { get; set; } = string.Empty;
+        public string? Hnarration { get; set; } = string.Empty;
+        public string? Orgbatchno { get; set; } = string.Empty;
+        public string? Mtltype { get; set; } = string.Empty;
+        public decimal? Totalwt { get; set; } = 0m;
+        public decimal? Samplewt { get; set; } = 0m;
+        public decimal? Kbttbcount { get; set; } = 0m;
+        public string? Lnarration { get; set; } = string.Empty;
+        public string? Mdrcr { get; set; } = string.Empty;
+        public string? Drcr { get; set; } = string.Empty;
+        public string? Currcode { get; set; } = string.Empty;
+        public decimal? Currrate { get; set; } = 0m;
+        public decimal? Amountlc { get; set; } = 0m;
+        public string? Nextprocess { get; set; } = string.Empty;
+        public string? Nextworker { get; set; } = string.Empty;
+        public string? Location { get; set; } = string.Empty;
+        public decimal? Stnrate { get; set; } = 0m;
+        public decimal? Stnamt { get; set; } = 0m;
+        public decimal? Carats { get; set; } = 0m;
+        public string? Karat { get; set; } = string.Empty;
+        public string? Mbarcode { get; set; } = string.Empty;
+        public decimal? Netgrqty { get; set; } = 0m;
+        public decimal? Newpuqty { get; set; } = 0m;
+        public decimal? Pulossqty { get; set; } = 0m;
+        public decimal? Lossgrqty { get; set; } = 0m;
+        public string? Fromto { get; set; } = string.Empty;
+        public decimal? Orderno { get; set; } = 0m;
+        public decimal? Mkgamtlc { get; set; } = 0m;
+        public decimal? Mtlamtlc { get; set; } = 0m;
+        public decimal? Totalamtlc { get; set; } = 0m;
+        public string? Refcode { get; set; } = string.Empty;
+        public decimal? Stnqty { get; set; } = 0m;
+        public string? Sman { get; set; } = string.Empty;
+        public string? Fccurr { get; set; } = string.Empty;
+        public decimal? Taxamt { get; set; } = 0m;
+        public decimal? Gtotalamt { get; set; } = 0m;
+        public string? Purdoctype { get; set; } = string.Empty;
+        public string? Purdocno { get; set; } = string.Empty;
+        public int? Purslno { get; set; } = 0;
+        public decimal? Taxableamt { get; set; } = 0m;
+        public string? Mfgkarat { get; set; } = string.Empty;
+        public string? Mbarcodeno { get; set; } = string.Empty;
+        public string? Sipcode { get; set; } = string.Empty;
+        public string? Lotno { get; set; } = string.Empty;
+        public string? Suppcode { get; set; } = string.Empty;
+        public decimal? Mkgcost { get; set; } = 0m;
+        public string? Fixunfix { get; set; } = string.Empty;
+        public string? Process { get; set; } = string.Empty;
+        public string? Worker { get; set; } = string.Empty;
+        public string? Processname { get; set; } = string.Empty;
+        public string? Processcode { get; set; } = string.Empty;
+        public string? Partytrn { get; set; } = string.Empty;
+        public string? Impexptype { get; set; } = string.Empty;
+        public decimal? Usdrate { get; set; } = 0m;
+        public decimal? Gozrate { get; set; } = 0m;
+        public string? Subprocesscode { get; set; } = string.Empty;
+        public string? Loccode { get; set; } = string.Empty;
+        public int? Msino { get; set; } = 0;
+        public string? Docrefno { get; set; } = string.Empty;
+        public string? Docrefdate { get; set; } = string.Empty;
+        public string? Trnno { get; set; } = string.Empty;
+        public string? Stimestamp { get; set; } = string.Empty;
+        public decimal? Mkgtaxamt { get; set; } = 0m;
+        public string? Reportnumber { get; set; } = string.Empty;
+        public decimal? Ozfactor { get; set; } = 0m;
+        public decimal? Pricefc { get; set; } = 0m;
+        public decimal? Diaqty { get; set; } = 0m;
+        public decimal? Stdpuqty { get; set; } = 0m;
+        public decimal? Grlossgain { get; set; } = 0m;
+        public decimal? Pulossgain { get; set; } = 0m;
+        public string? Usercode { get; set; } = string.Empty;
     }
 }

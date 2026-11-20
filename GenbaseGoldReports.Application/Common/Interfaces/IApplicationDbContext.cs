@@ -27,6 +27,8 @@ namespace GenbaseGoldReports.Application.Common.Interfaces
         DbSet<Lccmst> Lccmsts { get; }
         DatabaseFacade Database { get; }
         DbSet<Stocktransdet> Stocktransdets { get; }
+        DbSet<Msaf> Msafs { get; }
+        DbSet<Msafdet> Msafdets { get; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }
