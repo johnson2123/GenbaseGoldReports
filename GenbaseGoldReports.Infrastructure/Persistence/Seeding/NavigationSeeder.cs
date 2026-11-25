@@ -97,7 +97,7 @@ namespace GenbaseGoldReports.Infrastructure.Persistence.Seeding
             AssignRoles(salesGroup, "TenantAdmin", "User");
             var sInv = CreateItem("Invoices", "/sales/invoices", "FileText", 1, salesGroup.Id);
             var sCn = CreateItem("Credit Notes", "/sales/credit-notes", "FileDiff", 2, salesGroup.Id);
-            var sMsj = CreateItem("Metal Sales Jewellery", "/sales/metal-sales-jewellery", "Sparkles", 3, salesGroup.Id);
+            var sMsj = CreateItem("Metal Sales", "/sales/metal-sales-jewellery", "Sparkles", 3, salesGroup.Id);
             var sMsb = CreateItem("Metal Sales Bullion", "/sales/metal-sales-bullion", "Coins", 4, salesGroup.Id);
             var sPay = CreateItem("Metal Payment", "/sales/metal-payment", "CreditCard", 5, salesGroup.Id);
             var sFix = CreateItem("Metal Sales Fixing", "/sales/metal-sales-fixing", "SlidersHorizontal", 6, salesGroup.Id);

@@ -1,4 +1,5 @@
 ﻿using GenbaseGoldReports.Domain.Entities.Masters;
+using GenbaseGoldReports.Domain.Entities.Purchases;
 using GenbaseGoldReports.Domain.Entities.Sales;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -29,6 +30,10 @@ namespace GenbaseGoldReports.Application.Common.Interfaces
         DbSet<Stocktransdet> Stocktransdets { get; }
         DbSet<Msaf> Msafs { get; }
         DbSet<Msafdet> Msafdets { get; }
+        DbSet<Mpur> Mpurs { get; }
+        DbSet<Mpurdet> Mpurdets { get; }
+        DbSet<Mpuf> Mpufs { get; }
+        DbSet<Mpufdet> Mpufdets { get; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }

@@ -1,5 +1,6 @@
 ﻿using GenbaseGoldReports.Application.Common.Interfaces;
 using GenbaseGoldReports.Domain.Entities.Masters;
+using GenbaseGoldReports.Domain.Entities.Purchases;
 using GenbaseGoldReports.Domain.Entities.Sales;
 using Microsoft.EntityFrameworkCore;
 
@@ -37,6 +38,10 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<Stocktransdet> Stocktransdets => Set<Stocktransdet>();
     public DbSet<Msaf> Msafs => Set<Msaf>();
     public DbSet<Msafdet> Msafdets => Set<Msafdet>();
+    public DbSet<Mpur> Mpurs => Set<Mpur>();
+    public DbSet<Mpurdet> Mpurdets => Set<Mpurdet>();
+    public DbSet<Mpuf> Mpufs => Set<Mpuf>();
+    public DbSet<Mpufdet> Mpufdets => Set<Mpufdet>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
