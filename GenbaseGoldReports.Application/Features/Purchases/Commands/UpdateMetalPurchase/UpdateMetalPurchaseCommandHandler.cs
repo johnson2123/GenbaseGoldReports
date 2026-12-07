@@ -9,10 +9,12 @@ namespace GenbaseGoldReports.Application.Features.Purchases.Commands.UpdateMetal
     public class UpdateMetalPurchaseCommandHandler : IRequestHandler<UpdateMetalPurchaseCommand, UpdateMetalPurchaseResult>
     {
         private readonly IApplicationDbContext _context;
+        private readonly ILedgerPostingService _ledgerPostingService;
 
-        public UpdateMetalPurchaseCommandHandler(IApplicationDbContext context)
+        public UpdateMetalPurchaseCommandHandler(IApplicationDbContext context, ILedgerPostingService ledgerPostingService)
         {
             _context = context;
+            _ledgerPostingService = ledgerPostingService;
         }
 
         public async Task<UpdateMetalPurchaseResult> Handle(UpdateMetalPurchaseCommand request, CancellationToken cancellationToken)
@@ -291,6 +293,7 @@ namespace GenbaseGoldReports.Application.Features.Purchases.Commands.UpdateMetal
                 mpur.Discountamount = request.Discountamount;
 
                 await _context.SaveChangesAsync(cancellationToken);
+                await _ledgerPostingService.PostMetalPurchaseLedgerAsync(mpur, cancellationToken);
                 await transaction.CommitAsync(cancellationToken);
 
                 return new UpdateMetalPurchaseResult(request.Docno, $"{doctype}-{request.Docno}", partyAmount);

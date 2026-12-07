@@ -1,4 +1,5 @@
 ﻿using GenbaseGoldReports.Application.Common.Interfaces;
+using GenbaseGoldReports.Domain.Entities.Accounting;
 using GenbaseGoldReports.Domain.Entities.Masters;
 using GenbaseGoldReports.Domain.Entities.Purchases;
 using GenbaseGoldReports.Domain.Entities.Sales;
@@ -42,6 +43,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<Mpurdet> Mpurdets => Set<Mpurdet>();
     public DbSet<Mpuf> Mpufs => Set<Mpuf>();
     public DbSet<Mpufdet> Mpufdets => Set<Mpufdet>();
+    public DbSet<Ledgertran> Ledgertrans => Set<Ledgertran>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

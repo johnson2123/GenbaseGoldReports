@@ -8,10 +8,12 @@ namespace GenbaseGoldReports.Application.Features.Sales.Commands.CreateJewellery
     public class CreateJewellerySaleCommandHandler : IRequestHandler<CreateJewellerySaleCommand, CreateJewellerySaleResult>
     {
         private readonly IApplicationDbContext _context;
+        private readonly ILedgerPostingService _ledgerPostingService;
 
-        public CreateJewellerySaleCommandHandler(IApplicationDbContext context)
+        public CreateJewellerySaleCommandHandler(IApplicationDbContext context, ILedgerPostingService ledgerPostingService)
         {
             _context = context;
+            _ledgerPostingService = ledgerPostingService;
         }
 
         public async Task<CreateJewellerySaleResult> Handle(CreateJewellerySaleCommand request, CancellationToken cancellationToken)
@@ -315,6 +317,7 @@ namespace GenbaseGoldReports.Application.Features.Sales.Commands.CreateJewellery
                 _context.Msals.Add(msal);
 
                 await _context.SaveChangesAsync(cancellationToken);
+                await _ledgerPostingService.PostMetalSaleLedgerAsync(msal, cancellationToken);
                 await transaction.CommitAsync(cancellationToken);
 
                 return new CreateJewellerySaleResult(nextDocNo, $"{request.Doctype}-{nextDocNo}", partyAmount);

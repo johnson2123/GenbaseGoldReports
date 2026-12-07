@@ -46,6 +46,8 @@ namespace GenbaseGoldReports.Infrastructure
             services.AddTransient<ISmsSender, SmsSender>();
             services.AddHostedService<NotificationBackgroundWorker>();
 
+            services.AddScoped<ILedgerPostingService, LedgerPostingService>();
+
             services.AddScoped<IReportExportService<StockBalanceReportDto>, StockBalanceExportService>();
             services.AddScoped<IReportExportService<NetGoldPositionReportDto>, NetGoldPositionExportService>();
             services.AddScoped<IReportExportService<TrialBalanceReportDto>, TrialBalanceExportService>();

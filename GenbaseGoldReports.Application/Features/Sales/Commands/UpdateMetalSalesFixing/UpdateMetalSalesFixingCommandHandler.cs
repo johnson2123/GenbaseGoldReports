@@ -8,10 +8,12 @@ namespace GenbaseGoldReports.Application.Features.Sales.Commands.UpdateMetalSale
     public class UpdateMetalSalesFixingCommandHandler : IRequestHandler<UpdateMetalSalesFixingCommand, UpdateMetalSalesFixingResult>
     {
         private readonly IApplicationDbContext _context;
+        private readonly ILedgerPostingService _ledgerPostingService;
 
-        public UpdateMetalSalesFixingCommandHandler(IApplicationDbContext context)
+        public UpdateMetalSalesFixingCommandHandler(IApplicationDbContext context, ILedgerPostingService ledgerPostingService)
         {
             _context = context;
+            _ledgerPostingService = ledgerPostingService;
         }
 
         public async Task<UpdateMetalSalesFixingResult> Handle(UpdateMetalSalesFixingCommand request, CancellationToken cancellationToken)
@@ -275,6 +277,7 @@ namespace GenbaseGoldReports.Application.Features.Sales.Commands.UpdateMetalSale
                 msaf.Discountamount = request.Discountamount;
 
                 await _context.SaveChangesAsync(cancellationToken);
+                await _ledgerPostingService.PostMetalSaleFixingLedgerAsync(msaf, cancellationToken);
                 await transaction.CommitAsync(cancellationToken);
 
                 return new UpdateMetalSalesFixingResult(request.Docno, $"{request.Doctype}-{request.Docno}", grandTotal);

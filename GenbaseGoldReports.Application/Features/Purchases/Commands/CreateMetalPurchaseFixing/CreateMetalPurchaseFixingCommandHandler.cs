@@ -9,10 +9,12 @@ namespace GenbaseGoldReports.Application.Features.Purchases.Commands.CreateMetal
     public class CreateMetalPurchaseFixingCommandHandler : IRequestHandler<CreateMetalPurchaseFixingCommand, CreateMetalPurchaseFixingResult>
     {
         private readonly IApplicationDbContext _context;
+        private readonly ILedgerPostingService _ledgerPostingService;
 
-        public CreateMetalPurchaseFixingCommandHandler(IApplicationDbContext context)
+        public CreateMetalPurchaseFixingCommandHandler(IApplicationDbContext context, ILedgerPostingService ledgerPostingService)
         {
             _context = context;
+            _ledgerPostingService = ledgerPostingService;
         }
 
         public async Task<CreateMetalPurchaseFixingResult> Handle(CreateMetalPurchaseFixingCommand request, CancellationToken cancellationToken)
@@ -303,6 +305,7 @@ namespace GenbaseGoldReports.Application.Features.Purchases.Commands.CreateMetal
                 _context.Mpufs.Add(mpuf);
 
                 await _context.SaveChangesAsync(cancellationToken);
+                await _ledgerPostingService.PostMetalPurchaseFixingLedgerAsync(mpuf, cancellationToken);
                 await transaction.CommitAsync(cancellationToken);
 
                 return new CreateMetalPurchaseFixingResult(nextDocNo, $"{doctype}-{nextDocNo}", grandTotal);
