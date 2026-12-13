@@ -276,6 +276,104 @@ namespace GenbaseGoldReports.Infrastructure.Services
             await ReplaceLedgerRowsAsync(conn, tx, mpuf.Brncode, mpuf.Doctype, mpuf.Docno, rows, cancellationToken);
         }
 
+        public async Task PostCurrencyReceiptLedgerAsync(Crc crc, IEnumerable<Crcdet> details, CancellationToken cancellationToken = default)
+        {
+            var (conn, tx) = await GetConnectionAndTransactionAsync(cancellationToken);
+            string inputTaxAccode = await GetInputTaxAccodeAsync(conn, tx, cancellationToken);
+
+            var rows = new List<Ledgertran>();
+            int docno = crc.Docno;
+            decimal rate = (crc.Currrate ?? 0m) > 0m ? crc.Currrate!.Value : 1m;
+            string curr = string.IsNullOrWhiteSpace(crc.Currcode) ? "AED" : crc.Currcode;
+            string narration = crc.Hnarration ?? string.Empty;
+
+            foreach (var det in details)
+            {
+                decimal lineAmt = det.Lcamount ?? det.Totalamt ?? 0m;
+                decimal taxAmt = det.Taxamt ?? 0m;
+                decimal totalAmt = lineAmt + taxAmt;
+                if (totalAmt <= 0m) continue;
+
+                string lineAccode = det.Accode ?? string.Empty;
+                string partyCode = crc.Partycode ?? string.Empty;
+                string lineNarr = string.IsNullOrWhiteSpace(det.Lnarration) ? narration : det.Lnarration;
+                int slno = det.Slno;
+
+                if (lineAmt > 0m)
+                {
+                    rows.Add(CreateRow(crc.Brncode, crc.Doctype, docno, crc.Docdate, crc.Stimestamp, crc.Loccode, crc.Usercode,
+                        lineAccode, partyCode, -lineAmt, 0m, curr, rate, lineNarr, slno: slno));
+                }
+
+                if (taxAmt > 0m)
+                {
+                    rows.Add(CreateRow(crc.Brncode, crc.Doctype, docno, crc.Docdate, crc.Stimestamp, crc.Loccode, crc.Usercode,
+                        inputTaxAccode, partyCode, -taxAmt, 0m, curr, rate, lineNarr, slno: slno));
+                }
+
+                rows.Add(CreateRow(crc.Brncode, crc.Doctype, docno, crc.Docdate, crc.Stimestamp, crc.Loccode, crc.Usercode,
+                    partyCode, lineAccode, totalAmt, 0m, curr, rate, lineNarr, slno: slno));
+            }
+
+            await ReplaceLedgerRowsAsync(conn, tx, crc.Brncode, crc.Doctype, docno, rows, cancellationToken);
+        }
+
+        public async Task PostCurrencyPaymentLedgerAsync(Cpy cpy, IEnumerable<Cpydet> details, CancellationToken cancellationToken = default)
+        {
+            var (conn, tx) = await GetConnectionAndTransactionAsync(cancellationToken);
+            string outputTaxAccode = await GetOutputTaxAccodeAsync(conn, tx, cancellationToken);
+
+            var rows = new List<Ledgertran>();
+            int docno = cpy.Docno;
+            decimal rate = (cpy.Currrate ?? 0m) > 0m ? cpy.Currrate!.Value : 1m;
+            string curr = string.IsNullOrWhiteSpace(cpy.Currcode) ? "AED" : cpy.Currcode;
+            string narration = cpy.Hnarration ?? string.Empty;
+
+            foreach (var det in details)
+            {
+                decimal lineAmt = det.Lcamount ?? det.Totalamt ?? 0m;
+                decimal taxAmt = det.Taxamt ?? 0m;
+                decimal totalAmt = lineAmt + taxAmt;
+                if (totalAmt <= 0m) continue;
+
+                string lineAccode = det.Accode ?? string.Empty;
+                string partyCode = cpy.Partycode ?? string.Empty;
+                string lineNarr = string.IsNullOrWhiteSpace(det.Lnarration) ? narration : det.Lnarration;
+                int slno = det.Slno;
+
+                rows.Add(CreateRow(cpy.Brncode, cpy.Doctype, docno, cpy.Docdate, cpy.Stimestamp, cpy.Loccode, cpy.Usercode,
+                    partyCode, lineAccode, -totalAmt, 0m, curr, rate, lineNarr, slno: slno));
+
+                if (lineAmt > 0m)
+                {
+                    rows.Add(CreateRow(cpy.Brncode, cpy.Doctype, docno, cpy.Docdate, cpy.Stimestamp, cpy.Loccode, cpy.Usercode,
+                        lineAccode, partyCode, lineAmt, 0m, curr, rate, lineNarr, slno: slno));
+                }
+
+                if (taxAmt > 0m)
+                {
+                    rows.Add(CreateRow(cpy.Brncode, cpy.Doctype, docno, cpy.Docdate, cpy.Stimestamp, cpy.Loccode, cpy.Usercode,
+                        outputTaxAccode, partyCode, taxAmt, 0m, curr, rate, lineNarr, slno: slno));
+                }
+            }
+
+            await ReplaceLedgerRowsAsync(conn, tx, cpy.Brncode, cpy.Doctype, docno, rows, cancellationToken);
+        }
+
+        private static async Task<string> GetOutputTaxAccodeAsync(IDbConnection conn, IDbTransaction? tx, CancellationToken ct)
+        {
+            const string sql = "SELECT TOP 1 CAST(outputtaxaccode AS varchar(6)) FROM configmst";
+            var code = await conn.QueryFirstOrDefaultAsync<string?>(new CommandDefinition(sql, transaction: tx, cancellationToken: ct));
+            return string.IsNullOrWhiteSpace(code) || code == "0" ? "13192" : code.Trim();
+        }
+
+        private static async Task<string> GetInputTaxAccodeAsync(IDbConnection conn, IDbTransaction? tx, CancellationToken ct)
+        {
+            const string sql = "SELECT TOP 1 CAST(inputtaxaccode AS varchar(6)) FROM configmst";
+            var code = await conn.QueryFirstOrDefaultAsync<string?>(new CommandDefinition(sql, transaction: tx, cancellationToken: ct));
+            return string.IsNullOrWhiteSpace(code) || code == "0" ? "13191" : code.Trim();
+        }
+
         private async Task<(IDbConnection Conn, IDbTransaction? Tx)> GetConnectionAndTransactionAsync(CancellationToken ct)
         {
             var conn = _context.Database.GetDbConnection();

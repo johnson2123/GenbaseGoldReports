@@ -44,6 +44,10 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<Mpuf> Mpufs => Set<Mpuf>();
     public DbSet<Mpufdet> Mpufdets => Set<Mpufdet>();
     public DbSet<Ledgertran> Ledgertrans => Set<Ledgertran>();
+    public DbSet<Crc> Crcs => Set<Crc>();
+    public DbSet<Crcdet> Crcdets => Set<Crcdet>();
+    public DbSet<Cpy> Cpys => Set<Cpy>();
+    public DbSet<Cpydet> Cpydets => Set<Cpydet>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

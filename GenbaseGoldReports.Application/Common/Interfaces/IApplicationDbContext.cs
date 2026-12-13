@@ -36,6 +36,10 @@ namespace GenbaseGoldReports.Application.Common.Interfaces
         DbSet<Mpuf> Mpufs { get; }
         DbSet<Mpufdet> Mpufdets { get; }
         DbSet<Ledgertran> Ledgertrans { get; }
+        DbSet<Crc> Crcs { get; }
+        DbSet<Crcdet> Crcdets { get; }
+        DbSet<Cpy> Cpys { get; }
+        DbSet<Cpydet> Cpydets { get; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }
