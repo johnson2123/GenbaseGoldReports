@@ -128,6 +128,14 @@ namespace GenbaseGoldReports.Infrastructure.Persistence.Seeding
             AssignRoles(pFix, "TenantAdmin");
             AssignRoles(pHdg, "TenantAdmin");
 
+            // 3.3 Cash & Bank
+            var cashBankGroup = CreateItem("Cash & Bank", null, "Landmark", 3, transactions.Id);
+            AssignRoles(cashBankGroup, "TenantAdmin", "User");
+            var cbRec = CreateItem("Currency Receipts", "/accounting/currency-receipts", "ArrowDownLeft", 1, cashBankGroup.Id);
+            var cbPay = CreateItem("Currency Payments", "/accounting/currency-payments", "ArrowUpRight", 2, cashBankGroup.Id);
+            AssignRoles(cbRec, "TenantAdmin", "User");
+            AssignRoles(cbPay, "TenantAdmin", "User");
+
             // --- 4. REPORTS (Root) ---
             var reports = CreateItem("REPORTS", null, "FileBarChart", 4);
             AssignRoles(reports, "TenantAdmin", "User");

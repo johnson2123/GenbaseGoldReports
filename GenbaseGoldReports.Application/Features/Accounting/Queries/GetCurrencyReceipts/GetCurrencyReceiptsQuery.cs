@@ -4,9 +4,11 @@ using MediatR;
 namespace GenbaseGoldReports.Application.Features.Accounting.Queries.GetCurrencyReceipts
 {
     public record GetCurrencyReceiptsQuery(
+        int PageNumber = 1,
+        int PageSize = 25,
         string? Brncode = "HO",
         DateTime? FromDate = null,
         DateTime? ToDate = null,
-        string? Search = null
-    ) : IRequest<List<CurrencyReceiptListDto>>;
+        string? SearchTerm = null
+    ) : IRequest<CurrencyReceiptsLedgerResponse>;
 }

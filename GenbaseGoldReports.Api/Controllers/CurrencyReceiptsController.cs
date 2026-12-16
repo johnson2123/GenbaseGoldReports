@@ -22,13 +22,13 @@ namespace GenbaseGoldReports.Api.Controllers
         }
 
         [HttpGet]
-        [ProducesResponseType(typeof(ApiResponse<List<CurrencyReceiptListDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<CurrencyReceiptsLedgerResponse>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetReceipts(
             [FromQuery] GetCurrencyReceiptsQuery query,
             CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(query, cancellationToken);
-            return Ok(ApiResponse<List<CurrencyReceiptListDto>>.Success(result, "Currency receipts retrieved successfully."));
+            return Ok(ApiResponse<CurrencyReceiptsLedgerResponse>.Success(result, "Currency receipts retrieved successfully."));
         }
 
         [HttpGet("{docno:int}")]
