@@ -12,5 +12,6 @@ namespace GenbaseGoldReports.Application.Common.Interfaces
         Task PostMetalPurchaseFixingLedgerAsync(Mpuf mpuf, CancellationToken cancellationToken = default);
         Task PostCurrencyReceiptLedgerAsync(Crc crc, IEnumerable<Crcdet> details, CancellationToken cancellationToken = default);
         Task PostCurrencyPaymentLedgerAsync(Cpy cpy, IEnumerable<Cpydet> details, CancellationToken cancellationToken = default);
+        Task PostJournalLedgerAsync(Journal journal, IEnumerable<Journaldet> details, CancellationToken cancellationToken = default);
     }
 }

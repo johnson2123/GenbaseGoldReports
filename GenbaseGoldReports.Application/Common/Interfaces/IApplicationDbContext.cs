@@ -40,6 +40,8 @@ namespace GenbaseGoldReports.Application.Common.Interfaces
         DbSet<Crcdet> Crcdets { get; }
         DbSet<Cpy> Cpys { get; }
         DbSet<Cpydet> Cpydets { get; }
+        DbSet<Journal> Journals { get; }
+        DbSet<Journaldet> Journaldets { get; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }

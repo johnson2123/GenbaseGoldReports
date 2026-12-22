@@ -48,6 +48,8 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<Crcdet> Crcdets => Set<Crcdet>();
     public DbSet<Cpy> Cpys => Set<Cpy>();
     public DbSet<Cpydet> Cpydets => Set<Cpydet>();
+    public DbSet<Journal> Journals => Set<Journal>();
+    public DbSet<Journaldet> Journaldets => Set<Journaldet>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

@@ -360,6 +360,80 @@ namespace GenbaseGoldReports.Infrastructure.Services
             await ReplaceLedgerRowsAsync(conn, tx, cpy.Brncode, cpy.Doctype, docno, rows, cancellationToken);
         }
 
+        public async Task PostJournalLedgerAsync(Journal journal, IEnumerable<Journaldet> details, CancellationToken cancellationToken = default)
+        {
+            var (conn, tx) = await GetConnectionAndTransactionAsync(cancellationToken);
+
+            var detailList = details.ToList();
+            if (detailList.Count == 0) return;
+
+            var rows = new List<Ledgertran>();
+            int docno = journal.Docno;
+            string curr = string.IsNullOrWhiteSpace(journal.Currcode) ? "AED" : journal.Currcode;
+            string defaultNarration = journal.Hnarration ?? string.Empty;
+
+            // Resolve opposing counterparty for 2-line vouchers; fallback to first opposite line for compound entries
+            string firstDrAccode = detailList.FirstOrDefault(d => string.Equals(d.Drcr, "Dr", StringComparison.OrdinalIgnoreCase))?.Accode ?? string.Empty;
+            string firstCrAccode = detailList.FirstOrDefault(d => string.Equals(d.Drcr, "Cr", StringComparison.OrdinalIgnoreCase))?.Accode ?? string.Empty;
+
+            foreach (var det in detailList)
+            {
+                bool isDebit = string.Equals(det.Drcr, "Dr", StringComparison.OrdinalIgnoreCase);
+                bool isMetalDebit = string.Equals(det.Mdrcr, "Dr", StringComparison.OrdinalIgnoreCase);
+
+                decimal lineRate = det.Currrate > 0m ? det.Currrate : (journal.Currrate > 0m ? journal.Currrate : 1m);
+                decimal netLc = det.Lctotalamt > 0m ? det.Lctotalamt : (det.Lcamount + det.Taxamt);
+
+                // Monetary sign convention: Debit = Negative (-), Credit = Positive (+)
+                decimal signedLcAmount = isDebit ? -Math.Abs(netLc) : Math.Abs(netLc);
+
+                // Metal weight sign convention: Debit = Negative (-), Credit = Positive (+)
+                decimal signedPureQty = det.Puqty != 0m
+                    ? (isMetalDebit ? -Math.Abs(det.Puqty) : Math.Abs(det.Puqty))
+                    : 0m;
+
+                string counterAccount = !string.IsNullOrWhiteSpace(det.Partycode) && det.Partycode != "0"
+                    ? det.Partycode
+                    : (isDebit ? firstCrAccode : firstDrAccode);
+
+                string lineNarr = !string.IsNullOrWhiteSpace(det.Lnarration) ? det.Lnarration : defaultNarration;
+                string lineCurr = !string.IsNullOrWhiteSpace(det.Currcode) ? det.Currcode : curr;
+
+                rows.Add(CreateRow(
+                    journal.Brncode,
+                    journal.Doctype,
+                    docno,
+                    journal.Docdate,
+                    journal.Stimestamp,
+                    journal.Loccode,
+                    journal.Usercode,
+                    det.Accode,
+                    counterAccount,
+                    signedLcAmount,
+                    signedPureQty,
+                    lineCurr,
+                    lineRate,
+                    lineNarr,
+                    slno: det.Slno));
+            }
+
+            // Zero-net balance validation guard clauses
+            decimal netLcSum = rows.Sum(r => r.Lcamount ?? 0m);
+            decimal netMtlSum = rows.Sum(r => r.Mtlqty ?? 0m);
+
+            if (Math.Abs(netLcSum) > 0.01m)
+            {
+                throw new InvalidOperationException($"Journal Voucher #{docno} currency entries are not balanced. Difference: {netLcSum:F2}");
+            }
+
+            if (Math.Abs(netMtlSum) > 0.001m)
+            {
+                throw new InvalidOperationException($"Journal Voucher #{docno} metal entries are not balanced. Difference: {netMtlSum:F4}");
+            }
+
+            await ReplaceLedgerRowsAsync(conn, tx, journal.Brncode, journal.Doctype, docno, rows, cancellationToken);
+        }
+
         private static async Task<string> GetOutputTaxAccodeAsync(IDbConnection conn, IDbTransaction? tx, CancellationToken ct)
         {
             const string sql = "SELECT TOP 1 CAST(outputtaxaccode AS varchar(6)) FROM configmst";
