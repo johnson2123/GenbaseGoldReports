@@ -44,10 +44,10 @@ namespace GenbaseGoldReports.Infrastructure.Persistence.Seeding
             // ==========================================
             // 1. SUPERADMIN PLATFORM PORTAL (ISOLATED)
             // ==========================================
-            var saDashboard = CreateItem("PLATFORM DASHBOARD", "/admin/dashboard", "LayoutDashboard", 1);
-            var saTenants = CreateItem("TENANT MANAGEMENT", "/admin/tenants", "Building2", 2);
-            var saHealth = CreateItem("SYSTEM HEALTH", "/admin/system-health", "Activity", 3);
-            var saAudit = CreateItem("PLATFORM AUDIT", "/admin/audit-logs", "ShieldAlert", 4);
+            var saDashboard = CreateItem("Platform Dashboard", "/admin/dashboard", "LayoutDashboard", 1);
+            var saTenants = CreateItem("Tenant Management", "/admin/tenants", "Building2", 2);
+            var saHealth = CreateItem("System Health", "/admin/system-health", "Activity", 3);
+            var saAudit = CreateItem("Platform Audit", "/admin/audit-logs", "ShieldAlert", 4);
 
             AssignRoles(saDashboard, "SuperAdmin");
             AssignRoles(saTenants, "SuperAdmin");
@@ -58,12 +58,12 @@ namespace GenbaseGoldReports.Infrastructure.Persistence.Seeding
             // 2. TENANT ERP PORTAL (BUSINESS SUITE)
             // ==========================================
 
-            // --- 1. DASHBOARD ---
-            var dashboard = CreateItem("DASHBOARD", "/dashboard", "LayoutDashboard", 1);
+            // --- 1. Dashboard ---
+            var dashboard = CreateItem("Dashboard", "/dashboard", "LayoutDashboard", 1);
             AssignRoles(dashboard, "TenantAdmin", "User");
 
-            // --- 2. MASTERS (Root) ---
-            var masters = CreateItem("MASTERS", null, "FolderKanban", 2);
+            // --- 2. Masters (Root) ---
+            var masters = CreateItem("Masters", null, "FolderKanban", 2);
             AssignRoles(masters, "TenantAdmin", "User");
 
             // 2.1 Account Masters
@@ -88,8 +88,8 @@ namespace GenbaseGoldReports.Infrastructure.Persistence.Seeding
             AssignRoles(mDivisions, "TenantAdmin", "User");
             AssignRoles(mRateTypes, "TenantAdmin", "User");
 
-            // --- 3. TRANSACTIONS (Root) ---
-            var transactions = CreateItem("TRANSACTIONS", null, "ArrowLeftRight", 3);
+            // --- 3. Transactions (Root) ---
+            var transactions = CreateItem("Transactions", null, "ArrowLeftRight", 3);
             AssignRoles(transactions, "TenantAdmin", "User");
 
             // 3.1 Sales
@@ -133,11 +133,13 @@ namespace GenbaseGoldReports.Infrastructure.Persistence.Seeding
             AssignRoles(cashBankGroup, "TenantAdmin", "User");
             var cbRec = CreateItem("Currency Receipts", "/accounting/currency-receipts", "ArrowDownLeft", 1, cashBankGroup.Id);
             var cbPay = CreateItem("Currency Payments", "/accounting/currency-payments", "ArrowUpRight", 2, cashBankGroup.Id);
+            var cbJrv = CreateItem("Journal Vouchers", "/accounting/journals", "Scale", 3, cashBankGroup.Id);
             AssignRoles(cbRec, "TenantAdmin", "User");
             AssignRoles(cbPay, "TenantAdmin", "User");
+            AssignRoles(cbJrv, "TenantAdmin", "User");
 
-            // --- 4. REPORTS (Root) ---
-            var reports = CreateItem("REPORTS", null, "FileBarChart", 4);
+            // --- 4. Reports (Root) ---
+            var reports = CreateItem("Reports", null, "FileBarChart", 4);
             AssignRoles(reports, "TenantAdmin", "User");
             var rStock = CreateItem("Stock Balance", "/reports/stock-balance", "Boxes", 1, reports.Id);
             var rGold = CreateItem("Net Gold Position", "/reports/net-gold-position", "Scale", 2, reports.Id);
@@ -146,8 +148,8 @@ namespace GenbaseGoldReports.Infrastructure.Persistence.Seeding
             AssignRoles(rGold, "TenantAdmin");
             AssignRoles(rTb, "TenantAdmin");
 
-            // --- 5. MAINTENANCE (Root - Business Level) ---
-            var maintenance = CreateItem("MAINTENANCE", null, "Settings", 5);
+            // --- 5. Maintenance (Root - Business Level) ---
+            var maintenance = CreateItem("Maintenance", null, "Settings", 5);
             AssignRoles(maintenance, "TenantAdmin");
             var mUsers = CreateItem("User & Role Access", "/maintenance/users", "UserCheck", 1, maintenance.Id);
             var mSeq = CreateItem("Document Sequences", "/maintenance/document-series", "Hash", 2, maintenance.Id);
@@ -158,8 +160,8 @@ namespace GenbaseGoldReports.Infrastructure.Persistence.Seeding
             AssignRoles(mFiscal, "TenantAdmin");
             AssignRoles(mAudit, "TenantAdmin");
 
-            // --- 6. OTHERS (Root) ---
-            var others = CreateItem("OTHERS", null, "MoreHorizontal", 6);
+            // --- 6. Others (Root) ---
+            var others = CreateItem("Others", null, "MoreHorizontal", 6);
             AssignRoles(others, "TenantAdmin", "User");
             var oRates = CreateItem("Daily Rates Entry", "/others/daily-rates", "LineChart", 1, others.Id);
             var oUtils = CreateItem("Data Utilities", "/others/data-utilities", "Binary", 2, others.Id);
